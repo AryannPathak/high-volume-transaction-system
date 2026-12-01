@@ -1,0 +1,52 @@
+{
+  "title": "HV-FTMS Overview",
+  "uid": "hv-ftms",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "Transfers / second (by status)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "sum by (status) (rate(ledger_transfers_total[30s]))", "legendFormat": "{{status}}" }]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "API latency p50 / p95 / p99 (POST /api/transfers)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum by (le) (rate(http_request_duration_seconds_bucket{method=\"POST\",path=\"/api/transfers\"}[1m])))", "legendFormat": "p50" },
+        { "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{method=\"POST\",path=\"/api/transfers\"}[1m])))", "legendFormat": "p95" },
+        { "expr": "histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{method=\"POST\",path=\"/api/transfers\"}[1m])))", "legendFormat": "p99" }
+      ]
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "HTTP error rate (5xx)",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "sum(rate(http_requests_total{status=~\"5..\"}[1m]))", "legendFormat": "5xx/s" }]
+    },
+    {
+      "id": 4, "type": "timeseries", "title": "Outbox backlog & lag (queue lag)",
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "outbox_pending_events", "legendFormat": "pending events" },
+        { "expr": "outbox_lag_seconds", "legendFormat": "oldest age (s)" }
+      ]
+    },
+    {
+      "id": 5, "type": "timeseries", "title": "Retries, idempotent replays, dead letters",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "rate(ledger_tx_retries_total[1m])", "legendFormat": "DB retries/s" },
+        { "expr": "rate(ledger_idempotent_replays_total[1m])", "legendFormat": "replays/s" },
+        { "expr": "increase(consumer_dead_letters_total[5m])", "legendFormat": "dead letters (5m)" }
+      ]
+    }
+  ]
+}

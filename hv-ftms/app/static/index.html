@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HV-FTMS · Transaction Management</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar" hidden>
+    <div class="brand">HV-FTMS <span class="tag">simulated funds</span></div>
+    <nav id="nav">
+      <a href="#/shop" data-route="shop">Shop</a>
+      <a href="#/cart" data-route="cart">Cart</a>
+      <a href="#/orders" data-route="orders">Orders</a>
+      <a href="#/assistant" data-route="assistant">Assistant</a>
+      <a href="#/insights" data-route="insights">Insights</a>
+      <a href="#/accounts" data-route="accounts">Accounts</a>
+      <a href="#/transfer" data-route="transfer">Transfer</a>
+      <a href="#/history" data-route="history">History</a>
+      <a href="#/admin" data-route="admin" id="nav-admin" hidden>Admin</a>
+      <a href="#/products" data-route="products" id="nav-products" hidden>Products</a>
+      <a href="#/ailab" data-route="ailab" id="nav-ailab" hidden>AI Lab</a>
+    </nav>
+    <div class="who"><span id="who"></span> <button class="btn ghost" id="logout">Log out</button></div>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <footer class="foot">Academic prototype · synthetic balances only · no real banking connection</footer>
+  <script src="/static/store.js"></script>
+  <script src="/static/ai.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
